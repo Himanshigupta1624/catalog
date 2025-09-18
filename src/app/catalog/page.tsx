@@ -2,63 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-
-interface Product {
-  id: number;
-  name: string;
-  category: string;
-  price: string;
-  image: string;
-  description: string;
-}
-
-const products: Product[] = [
-  // Shirts
-  { id: 1, name: "Classic White Shirt", category: "shirts", price: "$45", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=300&h=400&fit=crop", description: "Timeless white cotton shirt perfect for any occasion" },
-  { id: 2, name: "Casual Blue Denim Shirt", category: "shirts", price: "$55", image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=300&h=400&fit=crop", description: "Comfortable denim shirt for casual outings" },
-  { id: 3, name: "Formal Black Shirt", category: "shirts", price: "$65", image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=300&h=400&fit=crop", description: "Elegant black shirt for formal events" },
-  
-  // Coats
-  { id: 4, name: "Winter Wool Coat", category: "coats", price: "$199", image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300&h=400&fit=crop", description: "Warm and stylish wool coat for winter" },
-  { id: 5, name: "Trench Coat Classic", category: "coats", price: "$149", image: "https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=300&h=400&fit=crop", description: "Timeless trench coat for rainy days" },
-  { id: 6, name: "Leather Jacket", category: "coats", price: "$179", image: "https://images.unsplash.com/photo-1520975954732-35dd22299614?w=300&h=400&fit=crop", description: "Edgy leather jacket for a bold look" },
-  
-  // Lenghas
-  { id: 7, name: "Royal Blue Lehenga", category: "lenghas", price: "$299", image: "https://images.unsplash.com/photo-1583391733956-6c78276477e3?w=300&h=400&fit=crop", description: "Stunning royal blue lehenga with intricate embroidery" },
-  { id: 8, name: "Pink Wedding Lehenga", category: "lenghas", price: "$449", image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=300&h=400&fit=crop", description: "Gorgeous pink lehenga perfect for weddings" },
-  { id: 9, name: "Golden Festive Lehenga", category: "lenghas", price: "$399", image: "https://images.unsplash.com/photo-1594736797933-d0411ba2fe65?w=300&h=400&fit=crop", description: "Luxurious golden lehenga for special occasions" },
-  
-  // Sarees
-  { id: 10, name: "Silk Banarasi Saree", category: "sarees", price: "$189", image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=300&h=400&fit=crop", description: "Traditional Banarasi silk saree with gold borders" },
-  { id: 11, name: "Cotton Handloom Saree", category: "sarees", price: "$89", image: "https://images.unsplash.com/photo-1583391733956-6c78276477e3?w=300&h=400&fit=crop", description: "Comfortable cotton saree for daily wear" },
-  { id: 12, name: "Designer Georgette Saree", category: "sarees", price: "$129", image: "https://images.unsplash.com/photo-1594736797933-d0411ba2fe65?w=300&h=400&fit=crop", description: "Elegant georgette saree with modern prints" },
-  
-  // Pants
-  { id: 13, name: "Formal Black Trousers", category: "pants", price: "$59", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=300&h=400&fit=crop", description: "Classic black trousers for office wear" },
-  { id: 14, name: "Casual Chinos", category: "pants", price: "$49", image: "https://images.unsplash.com/photo-1506629905607-bb075ff38e8a?w=300&h=400&fit=crop", description: "Comfortable chinos for casual occasions" },
-  { id: 15, name: "Designer Palazzo Pants", category: "pants", price: "$69", image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=300&h=400&fit=crop", description: "Flowy palazzo pants for comfort and style" },
-  
-  // Kids Wear
-  { id: 16, name: "Kids Party Dress", category: "kids wear", price: "$39", image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=300&h=400&fit=crop", description: "Adorable party dress for little princesses" },
-  { id: 17, name: "Boys Casual Set", category: "kids wear", price: "$35", image: "https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=300&h=400&fit=crop", description: "Comfortable casual set for active boys" },
-  { id: 18, name: "Traditional Kids Wear", category: "kids wear", price: "$45", image: "https://images.unsplash.com/photo-1551277197-6834f496557c?w=300&h=400&fit=crop", description: "Beautiful traditional outfit for festivals" },
-  
-  // Anarkali Suits
-  { id: 19, name: "Elegant Anarkali Suit", category: "anarkali suits", price: "$159", image: "https://images.unsplash.com/photo-1594736797933-d0411ba2fe65?w=300&h=400&fit=crop", description: "Graceful anarkali suit with delicate embroidery" },
-  { id: 20, name: "Party Wear Anarkali", category: "anarkali suits", price: "$189", image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=300&h=400&fit=crop", description: "Stunning anarkali suit perfect for parties" },
-  { id: 21, name: "Designer Anarkali Set", category: "anarkali suits", price: "$219", image: "https://images.unsplash.com/photo-1583391733956-6c78276477e3?w=300&h=400&fit=crop", description: "Designer anarkali with modern cuts and patterns" },
-];
-
-const categories = [
-  "all",
-  "shirts",
-  "coats", 
-  "lenghas",
-  "sarees",
-  "pants",
-  "kids wear",
-  "anarkali suits"
-];
+import { products, categories, Product } from '@/data/products';
 
 export default function CatalogPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -80,7 +24,7 @@ export default function CatalogPage() {
         <div className="container mx-auto px-6 py-4">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <Link href="/" className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-              Elegant Collection
+              Siya Ram Ready Made Cloth House
             </Link>
             <div className="flex items-center gap-4">
               <input
@@ -102,7 +46,7 @@ export default function CatalogPage() {
             Our Complete Collection
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Explore our extensive range of clothing for every occasion and style preference
+            Visit us at: Shop No. 15, Gandhi Market, Near Railway Station, Saharanpur, Uttar Pradesh - 247001
           </p>
         </div>
 
@@ -161,16 +105,10 @@ export default function CatalogPage() {
               <div className="p-6">
                 <h3 className="text-xl font-bold text-gray-800 mb-2">{product.name}</h3>
                 <p className="text-gray-600 text-sm mb-4 line-clamp-2">{product.description}</p>
-                <div className="flex justify-between items-center">
-                  <span className="text-2xl font-bold text-purple-600">{product.price}</span>
-                  <div className="flex gap-2">
-                    <button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:shadow-lg transition-all duration-300">
-                      Add to Cart
-                    </button>
-                    <button className="border border-purple-600 text-purple-600 px-4 py-2 rounded-full text-sm font-semibold hover:bg-purple-600 hover:text-white transition-all duration-300">
-                      ♡
-                    </button>
-                  </div>
+                <div className="flex justify-center">
+                  <button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 rounded-full text-sm font-semibold hover:shadow-lg transition-all duration-300 w-full">
+                    View Details
+                  </button>
                 </div>
               </div>
             </div>

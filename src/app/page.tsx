@@ -7,28 +7,24 @@ export default function Home() {
       id: 1,
       name: "Elegant Silk Saree",
       category: "sarees",
-      price: "$89",
       image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=300&h=400&fit=crop",
     },
     {
       id: 2,
       name: "Designer Anarkali",
       category: "anarkali suits",
-      price: "$125",
       image: "https://images.unsplash.com/photo-1594736797933-d0411ba2fe65?w=300&h=400&fit=crop",
     },
     {
       id: 3,
       name: "Premium Cotton Shirt",
       category: "shirts",
-      price: "$45",
       image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=300&h=400&fit=crop",
     },
     {
       id: 4,
       name: "Traditional Lehenga",
       category: "lenghas",
-      price: "$199",
       image: "https://images.unsplash.com/photo-1583391733956-6c78276477e3?w=300&h=400&fit=crop",
     },
   ];
@@ -40,10 +36,10 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-purple-600/10 to-pink-600/10"></div>
         <div className="relative container mx-auto px-6 py-16 text-center">
           <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-6">
-            Elegant Collection
+            Siya Ram Ready Made Cloth House Catalog
           </h1>
           <p className="text-xl md:text-2xl text-gray-700 mb-8 max-w-3xl mx-auto">
-            Discover timeless fashion that celebrates tradition and embraces modern elegance
+            Shop No. 15, Gandhi Market, Near Railway Station, Saharanpur, Uttar Pradesh - 247001
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link
@@ -52,9 +48,6 @@ export default function Home() {
             >
               Browse More Collection
             </Link>
-            <button className="border-2 border-purple-600 text-purple-600 px-8 py-4 rounded-full font-semibold text-lg hover:bg-purple-600 hover:text-white transition-all duration-300">
-              View Lookbook
-            </button>
           </div>
         </div>
       </header>
@@ -88,7 +81,6 @@ export default function Home() {
                 </p>
                 <h3 className="text-xl font-bold text-gray-800 mb-2">{product.name}</h3>
                 <div className="flex justify-between items-center">
-                  <span className="text-2xl font-bold text-purple-600">{product.price}</span>
                   <button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:shadow-lg transition-all duration-300">
                     View Details
                   </button>
@@ -133,16 +125,27 @@ export default function Home() {
       {/* Call to Action */}
       <section className="bg-gradient-to-r from-purple-600 to-pink-600 py-16">
         <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold text-white mb-4">Ready to Explore?</h2>
-          <p className="text-xl text-purple-100 mb-8 max-w-2xl mx-auto">
-            Join thousands of satisfied customers who trust us for their fashion needs
-          </p>
-          <Link
-            href="/catalog"
-            className="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold text-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300 inline-block"
-          >
-            Explore Full Catalog
-          </Link>
+          <h2 className="text-4xl font-bold text-white mb-4">Visit Our Store</h2>
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 max-w-2xl mx-auto mb-8">
+            <h3 className="text-2xl font-bold text-white mb-4">📍 Our Address</h3>
+            <p className="text-xl text-purple-100 mb-2">
+              <strong>Siya Ram Ready Made Cloth House</strong>
+            </p>
+            <p className="text-lg text-purple-100 mb-4">
+              Shop No. 15, Gandhi Market<br/>
+              Near Railway Station<br/>
+              Saharanpur, Uttar Pradesh - 247001
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Link
+                href="/catalog"
+                className="bg-white text-purple-600 px-6 py-3 rounded-full font-semibold text-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300"
+              >
+                Explore Full Catalog
+              </Link>
+              <p className="text-purple-100">📞 Contact us for latest arrivals!</p>
+            </div>
+          </div>
         </div>
       </section>
     </div>
